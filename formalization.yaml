@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: The Spencer–Winkler strategy for binary feedback list decoding
+  description: >-
+    How much adversarial noise can a binary encoder tolerate if it always
+    alternates bits down the list of all messages sorted by past errors?
+    With noiseless feedback, the positive-rate threshold of this strategy is
+    rational for every fixed list size L. A single deterministic machine
+    computes it via a certificate in time polynomial in unary L. We reduce the
+    question to real runs of alternating transfers between adjacent ranks and
+    prove matching lower and upper bounds. At L = 3 the threshold is 343/751,
+    strictly below 7/15. The strategy matches the benchmark
+    (2^L − 1)/(2^(L+1) − 1) exactly for L = 1 and 2. The gap has order 1/L.
+    We also determine the first finite separations for L through 3 and the
+    limiting ratio of maximal message counts to unrestricted feedback codes
+    when the error budget is fixed.
+  authors: [Hoonseok Yoon]
+  responsible_maintainers: [Hoonseok Yoon]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv: [cs.IT, math.CO]
+  msc2020: [94B25, 94B65, 68V20]
+sources:
+  - title: The Spencer–Winkler strategy for binary feedback list decoding
+    authors: [Hoonseok Yoon]
+    type: manuscript
+    location: Theorems A–D, the fixed-message result and the small-list results
+    relationship: formalizes
+    note: >-
+      The author's companion manuscript. The reviewed mathematical
+      specification is in SpencerWinkler/Statement.lean.
+  - title: Three thresholds for a liar
+    authors: [Joel Spencer, Peter Winkler]
+    type: article
+    id: https://doi.org/10.1017/S0963548300000080
+    relationship: background
+    note: The ranking strategy and the list-one threshold.
+  - title: List Decoding Bounds for Binary Codes with Noiseless Feedback
+    authors: [Meghal Gupta, Rachel Yun Zhang]
+    type: paper
+    id: https://doi.org/10.4230/LIPIcs.ITCS.2025.60
+    location: Sections 3–5, including Protocol 1
+    relationship: background
+    note: >-
+      The alternating strategy, the list-two threshold and the 31/67 upper
+      bound at list size three. We recover the first two thresholds and
+      determine the exact value at list size three.
+  - title: Exact adversarial list-decoding capacity, radius, and zero-rate error exponent for binary codes with noiseless feedback
+    authors: [singletaps]
+    type: formalization
+    id: https://doi.org/10.5281/zenodo.25222518
+    location: Version 2.0.1
+    relationship: background
+    note: Attribution of the unrestricted positive-rate threshold. Our comparison theorem uses the explicit number.
+  - title: Ulam's searching game with a fixed number of lies
+    authors: [Joel Spencer]
+    type: article
+    id: https://doi.org/10.1016/0304-3975(92)90270-P
+    relationship: background
+    note: The fixed-error volume law in the unrestricted unique-decoding setting.
+related_formalizations:
+  - id: https://github.com/singletaps/feedback-list-decoding/tree/ef478894b53ae1303802eea40df04cb99b33534b
+    relationship: independent
+    note: The general threshold law is separate. No proof imports this development.
+  - id: https://github.com/google-deepmind/formal-papers-2024/tree/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2410.01951
+    relationship: independent
+    note: Formalization of Gupta and Zhang's paper by the Formal Papers authors.
+status:
+  scope: >-
+    All six components and their conjunction are proved in this repository.
+    The rate threshold uses the floor of the error budget and excludes the
+    endpoint. Arbitrary positive message counts, including non-powers of two,
+    are allowed. The encoder ranks every message at every history, including
+    messages outside the error budget. Comparison with the explicit benchmark
+    does not require the unrestricted positive-rate law. That law, a
+    full capacity curve, joint limits in growing L and n, and executable
+    software outside Lean are outside the claims here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Coordinated parallel agents for proof design and checking, finite
+        computations, Lean formalization, editorial work and packaging.
+    - method: agent
+      framework: Claude and Antigravity
+      models: [Claude Opus 5.6, Gemini Neon High]
+      tool_setup: >-
+        Separate model reviews of the intended claims against the original
+        definitions and statement. These reviews preceded the module port.
+  spend_usd: not tracked
+  notes: >-
+    Hoonseok Yoon directed the research and chose the scope. The formalization
+    uses Lean tactics, a constructive certificate computation, and exact
+    arithmetic. See PROOF-MAP.md for the proof organization.
+fidelity:
+  divergences: >-
+    The exposition numbers ranks starting at one. Lean indexes the same ranks
+    from zero, so the decisive rank L+1 is indexed by L. B computes the
+    optimal speed v and its certificate. The threshold is (1−v)/2.
+    The asymptotic comparison in C uses an explicit number. The identification
+    with the unrestricted threshold is credited separately. The finite
+    comparisons and the fixed-error limits concern actual encoder strategies.
+review:
+  status: self-assessed
+  notes: >-
+    The original Lean 4.34.1 statements had two AI-assisted reviews of the
+    quantifiers, interpretation and scope. The 4.35.0-rc2 proof modules
+    preserve the mathematical bodies of the original development. The local
+    comparison checks cover the seven targets. No external human peer
+    review is claimed.
+alignment:
+  namespace: SpencerWinkler
+  statements:
+    - source: Theorem A
+      lean: SpencerWinkler.reduction
+      module: Solution
+      status: proved
+      note: Pure-strategy finite distance, exact threshold, rate bounds and sparse limit.
+    - source: Theorem B
+      lean: SpencerWinkler.synthesis
+      module: Solution
+      status: proved
+      note: Polynomial time in unary L on a single deterministic one-tape Turing machine.
+    - source: Fixed-message bounds
+      lean: SpencerWinkler.fixedMessages
+      module: Solution
+      status: proved
+      note: Explicit two-sided bounds and a threshold obstruction for every length.
+    - source: Exact values and equality cases
+      lean: SpencerWinkler.smallLists
+      module: Solution
+      status: proved
+      note: Lists one through four, with equality information through three.
+    - source: Theorem C
+      lean: SpencerWinkler.comparison
+      module: Solution
+      status: proved
+      note: Asymptotic loss, first finite differences, and sharp list-three margins.
+    - source: Theorem D
+      lean: SpencerWinkler.fixedErrors
+      module: Solution
+      status: proved
+      note: Both normalized maxima and their limiting ratio for positive fixed L and E.
+    - source: Conjunction of the six claims
+      lean: SpencerWinkler.main
+      module: Solution
+      status: proved
+      note: The original P004.Paper.Main with no additional hypotheses.
+acknowledgements: >-
+  Spencer and Winkler, Gupta and Zhang, singletaps, the Formal Papers
+  authors, and the developers of Lean, Mathlib and Palomar.

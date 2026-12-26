@@ -1,0 +1,15 @@
+The Spencer–Winkler strategy for binary feedback list decoding
+Copyright 2026 Hoonseok Yoon
+
+The Lean code in this repository is licensed under Apache-2.0.
+The manuscript is distributed separately.
+
+The ranking strategy and coding problem draw on Spencer and Winkler
+(1992) and Gupta and Zhang (2025). The unrestricted positive-rate
+threshold is credited to singletaps. The project metadata and proof
+map give the references and describe the scope of these comparisons.
+
+This repository uses Lean and Mathlib as external dependencies. Its
+Challenge, Solution and workflow layout follows the Palomar community
+templates. The proof modules port the author's Lean 4.34.1 development
+to the Lean 4.35.0-rc2 module system.
