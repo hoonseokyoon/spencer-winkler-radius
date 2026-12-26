@@ -278,18 +278,18 @@ end P004.Paper
 
 open P004.Paper
 namespace SpencerWinkler
-/-- The discrete game reduces to a real path problem for every positive list size. -/
+/-- At each prefix, rank all messages by mismatches and send alternating bits. For fixed list size L ≥ 1 the positive-rate threshold is p = (1−v)/2, where v is the optimal score per unit time at rank L+1. The endpoint itself is impossible at positive rate. -/
 theorem reduction : A := by sorry
-/-- One polynomial-time machine prints exact certificates for every positive list size in unary. -/
+/-- Given L in unary, one deterministic single-tape machine prints v, a path reaching it and rational rows that bound every legal path. The answers are exact and the time is polynomial in L. -/
 theorem synthesis : B := by sorry
-/-- Finite block bounds for fixed message counts and impossibility at the endpoint. -/
+/-- Any optimal path of h runs yields two-sided distance bounds for K ≥ L+1+h. Once the fixed number K of messages is sufficiently large, the strategy fails at budget ⌊pn⌋ for every length n. -/
 theorem fixedMessages : FixedMessages := by sorry
-/-- Exact radii for lists one through four, with equality cases for lists one through three. -/
+/-- The thresholds for L = 1, 2, 3, 4 are 1/3, 3/7, 343/751 and 119977/255705. Among reduced paths, the optimizer is unique up to scale for L = 1, 3. Infinitely many shapes are optimal for L = 2. -/
 theorem smallLists : Cases := by sorry
-/-- Comparison with the explicit benchmark, first finite separations and sharp additive constants. -/
+/-- The loss from (2^L−1)/(2^(L+1)−1) is zero for L = 1, 2, strictly positive thereafter and of order 1/L. For L = 3, K ≥ 9 and n ≥ 1, the least feasible 7n−15E is 13 without restriction and 14 under alternation. -/
 theorem comparison : C := by sorry
-/-- The volume limits and the ratio of maximal message counts for fixed positive error budgets. -/
+/-- Fix integers L,E ≥ 1. Multiply the maximal message counts by the fraction of words in a binary ball of radius E. The limits are L−1+2^(−E) for alternation and L without restriction. Their ratio tends to (L−1+2^(−E))/L. -/
 theorem fixedErrors : D := by sorry
-/-- The conjunction of all six results with no further hypotheses. -/
+/-- All six conclusions hold together. The numerical comparison does not assume the separate theorem identifying the unrestricted positive-rate threshold. -/
 theorem main : Main := by sorry
 end SpencerWinkler
