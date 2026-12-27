@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: The Spencer–Winkler strategy for binary feedback list decoding
+  name: The exact list-decoding radius of the Spencer–Winkler strategy for binary feedback codes
   description: >-
     How much adversarial noise can a binary encoder tolerate if it always
     alternates bits down the list of all messages sorted by past errors?
@@ -24,7 +24,7 @@ classification:
   arxiv: [cs.IT, math.CO]
   msc2020: [94B25, 94B65, 68V20]
 sources:
-  - title: The Spencer–Winkler strategy for binary feedback list decoding
+  - title: The exact list-decoding radius of the Spencer–Winkler strategy for binary feedback codes
     authors: [Hoonseok Yoon]
     type: manuscript
     location: Theorems A–D, the fixed-message result and the small-list results
@@ -85,14 +85,15 @@ automation:
   methods:
     - method: agent
       framework: OpenAI Codex
+      models: [OpenAI GPT-6.3 Astra Max]
       tool_setup: >-
         Coordinated parallel agents for proof design and checking, finite
         computations, Lean formalization, editorial work and packaging.
     - method: agent
       framework: Claude and Antigravity
-      models: [Claude Opus 5.6, Gemini Neon High]
+      models: [Claude Opus 5.6, Gemini Neon]
       tool_setup: >-
-        Separate model reviews of the intended claims against the original
+        Separate model reviews (Gemini Neon in High mode) of the claims against the original
         definitions and statement. These reviews preceded the module port.
   spend_usd: not tracked
   notes: >-

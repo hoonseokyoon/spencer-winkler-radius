@@ -12,7 +12,7 @@ public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Nat.Choose.Basic
 
-/-! # The Spencer–Winkler strategy for binary feedback list decoding
+/-! # The exact list-decoding radius of the Spencer–Winkler strategy for binary feedback codes
 Hoonseok Yoon. Read the seven theorem statements at the end together with the definitions above. -/
 @[expose] public section
 

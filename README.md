@@ -1,4 +1,4 @@
-# The Spencer–Winkler strategy for binary feedback list decoding
+# The exact list-decoding radius of the Spencer–Winkler strategy for binary feedback codes
 
 Hoonseok Yoon · [ORCID](https://orcid.org/0009-0002-1850-4576)
 
@@ -12,7 +12,7 @@ With unrestricted feedback encoding, yes. If the sender always follows the Spenc
 
 At a received prefix, count for each message how many flips it would take to produce that prefix. Order **all** messages by these counts, including those above the budget. Give opposite bits to consecutive ranks. The ordering of ties and the choice of first bit may change at each prefix. A strategy succeeds if at most $L$ messages remain within the budget for every received word.
 
-At length $n$ and error fraction $e$ the budget is $\lfloor en\rfloor$. A positive rate requires eventual success at all sufficiently large lengths with strictly positive lower limit of $\log_2(K_n)/n$. In every threshold below, equality is outside the positive-rate region.
+At length $n$ and error fraction $\varepsilon$ the budget is $\lfloor \varepsilon n\rfloor$. A positive rate requires eventual success at all sufficiently large lengths with strictly positive lower limit of $\log_2(K_n)/n$. In every threshold below, equality is outside the positive-rate region.
 
 ## How the answer is obtained
 
@@ -49,6 +49,6 @@ The [manual workflow](.github/workflows/palomar-preflight.yml) calls the full Pa
 
 ## Provenance
 
-The manuscript and this companion use the same mathematical specification. The [proof map](PROOF-MAP.md) explains the module port and prior results. The author directed the research and takes responsibility for its claims. AI agents assisted with mathematical exploration, Lean development, manuscript preparation and internal review. The [metadata](formalization.yaml) records the respective roles.
+The manuscript and this companion use the same mathematical specification. The [proof map](PROOF-MAP.md) explains the module port and prior results. The author directed the research and takes responsibility for its claims. The author used OpenAI GPT-6.3 Astra Max through Codex for mathematical exploration, Lean development, manuscript preparation and internal review. The [metadata](formalization.yaml) records the respective roles.
 
 The submitted Lean code is licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.

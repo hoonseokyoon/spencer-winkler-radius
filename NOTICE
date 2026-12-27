@@ -1,4 +1,4 @@
-The Spencer–Winkler strategy for binary feedback list decoding
+The exact list-decoding radius of the Spencer–Winkler strategy for binary feedback codes
 Copyright 2026 Hoonseok Yoon
 
 The Lean code in this repository is licensed under Apache-2.0.
