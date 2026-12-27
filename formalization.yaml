@@ -26,7 +26,8 @@ classification:
 sources:
   - title: The exact list-decoding radius of the Spencer–Winkler strategy for binary feedback codes
     authors: [Hoonseok Yoon]
-    type: manuscript
+    type: paper
+    id: https://doi.org/10.5281/zenodo.25694398
     location: Theorems A–D, the fixed-message result and the small-list results
     relationship: formalizes
     note: >-
@@ -34,7 +35,7 @@ sources:
       specification is in SpencerWinkler/Statement.lean.
   - title: Three thresholds for a liar
     authors: [Joel Spencer, Peter Winkler]
-    type: article
+    type: paper
     id: https://doi.org/10.1017/S0963548300000080
     relationship: background
     note: The ranking strategy and the list-one threshold.
@@ -50,14 +51,14 @@ sources:
       determine the exact value at list size three.
   - title: Exact adversarial list-decoding capacity, radius, and zero-rate error exponent for binary codes with noiseless feedback
     authors: [singletaps]
-    type: formalization
+    type: other
     id: https://doi.org/10.5281/zenodo.25222518
     location: Version 2.0.1
     relationship: background
-    note: Attribution of the unrestricted positive-rate threshold. Our comparison theorem uses the explicit number.
+    note: Lean 4 formalization of the unrestricted positive-rate threshold. Our comparison theorem uses the explicit number.
   - title: Ulam's searching game with a fixed number of lies
     authors: [Joel Spencer]
-    type: article
+    type: paper
     id: https://doi.org/10.1016/0304-3975(92)90270-P
     relationship: background
     note: The fixed-error volume law in the unrestricted unique-decoding setting.

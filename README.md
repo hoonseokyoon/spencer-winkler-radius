@@ -2,7 +2,7 @@
 
 Hoonseok Yoon · [ORCID](https://orcid.org/0009-0002-1850-4576)
 
-[Statements](Challenge.lean) · [Proofs](Solution.lean) · [Proof map](PROOF-MAP.md) · [Scope and provenance](formalization.yaml)
+[Preprint v1.0](https://doi.org/10.5281/zenodo.25694398) · [Paper and sources](https://github.com/hoonseokyoon/math/tree/main/preprints/spencer-winkler-radius) · [Statements](Challenge.lean) · [Proofs](Solution.lean) · [Proof map](PROOF-MAP.md) · [Scope and provenance](formalization.yaml)
 
 An adversary can flip at most 46% of a binary transmission. After each bit the sender learns exactly what the receiver saw. The receiver can return three candidates. Is positive rate possible?
 
